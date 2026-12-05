@@ -45,9 +45,12 @@ jobs:
           TARGET: ${{ inputs.target }}
           DRY_RUN: ${{ inputs.dry_run }}
           ALMAZ_DEPLOY_KEY: ${{ secrets.ALMAZ_DEPLOY_KEY }}
+          DEPLOY_TARGET: ${{ secrets.DEPLOY_TARGET }}
         run: |
           set -euo pipefail
           test -n "$ALMAZ_DEPLOY_KEY"
+          test -n "$DEPLOY_TARGET"
+          echo "::add-mask::${DEPLOY_TARGET#*@}"
           command -v ssh >/dev/null || { apt-get update && apt-get install --yes --no-install-recommends openssh-client; }
           key_dir=$(mktemp -d)
           trap 'rm -rf "$key_dir"' EXIT
@@ -56,4 +59,4 @@ jobs:
           chmod 600 "$key_dir/key"
           dry=""
           if [ "$DRY_RUN" = true ]; then dry=" --dry-run"; fi
-          ssh -i "$key_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$PWD/deploy/almaz.known_hosts" onnwee@10.0.0.200 "deploy --target $TARGET$dry" < plan.json
+          ssh -i "$key_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$PWD/deploy/almaz.known_hosts" "$DEPLOY_TARGET" "deploy --target $TARGET$dry" < plan.json
