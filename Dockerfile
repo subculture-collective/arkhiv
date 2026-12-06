@@ -28,9 +28,13 @@ ARG SOURCE_REVISION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-X main.coreVersion=${CORE_VERSION} -X main.revision=${SOURCE_REVISION}" -o /out/vhness ./cmd/vhness
 
 FROM debian:bookworm-slim AS core
+# Each release passes its source revision, so the package steps below run again
+# instead of reusing layers from a self-hosted runner's shared build cache, and
+# the upgrade brings in Debian fixes newer than the base image.
+ARG SOURCE_REVISION=dev
 # Keep tool dependencies in separate layers for registries with bounded uploads.
 # Debian still resolves and tracks every runtime dependency through apt.
-RUN apt-get update && apt-get install --yes --no-install-recommends ca-certificates poppler-utils util-linux && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get upgrade --yes && apt-get install --yes --no-install-recommends ca-certificates poppler-utils util-linux && rm -rf /var/lib/apt/lists/*
 RUN apt-get update && apt-get install --yes --no-install-recommends libllvm15 && rm -rf /var/lib/apt/lists/*
 RUN apt-get update && apt-get install --yes --no-install-recommends libgl1 && rm -rf /var/lib/apt/lists/*
 RUN apt-get update && apt-get install --yes --no-install-recommends libavcodec59 && rm -rf /var/lib/apt/lists/*
