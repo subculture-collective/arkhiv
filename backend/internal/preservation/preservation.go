@@ -277,7 +277,7 @@ func (a *Acquirer) Acquire(ctx context.Context, c domain.Collection, e domain.En
 			return receipt, err
 		}
 		req.Header.Set("Accept-Encoding", "identity")
-		req.Header.Set("User-Agent", "VHNESS/0.1 (reviewed local preservation)")
+		req.Header.Set("User-Agent", source.UserAgent("reviewed preservation"))
 		if offset > 0 {
 			if prior.ETag == "" || strings.HasPrefix(prior.ETag, "W/") {
 				return receipt, fmt.Errorf("resume requires strong source ETag")

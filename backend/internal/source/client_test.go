@@ -63,3 +63,20 @@ func TestRedirectHostAndPathPolicy(t *testing.T) {
 		}
 	}
 }
+
+func TestRequestsIdentifyTheEngine(t *testing.T) {
+	previous := Version
+	Version = "1.2.3"
+	defer func() { Version = previous }()
+	var got string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.Header.Get("User-Agent")
+		w.Write([]byte(`{}`))
+	}))
+	defer server.Close()
+	client := &Client{Base: server.URL, HTTP: server.Client(), Clock: time.Now}
+	client.get(context.Background(), "/metadata/x", "", "")
+	if got != "Arkhiv/1.2.3 (metadata catalog; +https://arkhiv.subcult.tv)" {
+		t.Fatalf("user agent %q", got)
+	}
+}

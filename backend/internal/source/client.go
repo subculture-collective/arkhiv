@@ -16,6 +16,15 @@ import (
 
 const MaxResponse = 16 << 20
 
+// Version is the engine version sent to Internet Archive. The command sets it.
+var Version = "dev"
+
+// UserAgent identifies the engine and what the request is for, with a page that
+// says who runs it. https://archive.org/developers/bots.html asks for this.
+func UserAgent(purpose string) string {
+	return "Arkhiv/" + Version + " (" + purpose + "; +https://arkhiv.subcult.tv)"
+}
+
 type Client struct {
 	HTTP  *http.Client
 	Base  string
@@ -64,7 +73,7 @@ func (c *Client) get(ctx context.Context, path, etag, modified string) (Response
 	if err != nil {
 		return Response{}, err
 	}
-	req.Header.Set("User-Agent", "VHNESS/0.1 (metadata-only catalog)")
+	req.Header.Set("User-Agent", UserAgent("metadata catalog"))
 	req.Header.Set("Accept-Encoding", "identity")
 	if etag != "" {
 		req.Header.Set("If-None-Match", etag)
