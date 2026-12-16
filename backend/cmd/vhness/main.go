@@ -55,6 +55,7 @@ func run() error {
 	if len(os.Args) < 2 {
 		return fmt.Errorf("usage: vhness migrate|collection|review-budget|review-public-video|review-public-collection|transport-history|review-library|plan-replay|import|import-item|import-source|import-source-catalog|import-source-artist|set-source-catalog-listing|edit-source-catalog|classify-source-catalog|import-source-popularity|review-source-audio|review-source-audio-batch|discover-catalog|refresh-catalog|import-catalog|prepare-curation|retain-legacy|review-transport|rebind-representation|import-labels|propose-labels|review-labels|index-print|restore-print-index|register-audio|register-video|schedule-audio|renew-public-audio|fetch|inspect|acquire|audit|review|schedule|discover|refresh|report|seed|serve|healthcheck")
 	}
+	source.Version = coreVersion
 	cmd := os.Args[1]
 	if cmd == "healthcheck" {
 		address := strings.Replace(env("API_ADDR", "127.0.0.1:8080"), "0.0.0.0:", "127.0.0.1:", 1)

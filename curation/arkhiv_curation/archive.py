@@ -72,7 +72,9 @@ class ArchiveClient:
             response = client.get(
                 "https://archive.org/advancedsearch.php",
                 params=params,
-                headers={"User-Agent": "Arkhiv-Curation/0.1 (private Archive curation workbench)"},
+                headers={
+                    "User-Agent": "Arkhiv-Curation/0.1 (curation search; +https://arkhiv.subcult.tv)"
+                },
             )
             response.raise_for_status()
             payload = response.json()
