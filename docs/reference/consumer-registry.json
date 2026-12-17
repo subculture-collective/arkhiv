@@ -438,6 +438,120 @@
       "adoption_ref": "main",
       "adoption_revision": "f76b291021ef8c80552cf88c056564a91698fe21",
       "merge_revision": "f76b291021ef8c80552cf88c056564a91698fe21"
+    },
+    {
+      "repository": "subculture-collective/remix-reel",
+      "media": [
+        "video"
+      ],
+      "adoption": "package",
+      "mode": "viewer",
+      "rollout": "reviewed-pr",
+      "package_file": "web/package.json",
+      "lock_file": "web/pnpm-lock.yaml",
+      "release_file": "deploy/viewer-release.json",
+      "core_file": "deploy/core-release.json",
+      "core_engine_file": "deploy/archive-core.env",
+      "modules": {
+        "catalog": "1",
+        "video": "1"
+      },
+      "checks": [
+        [
+          "make",
+          "verify"
+        ]
+      ],
+      "adoption_status": "merged",
+      "adoption_ref": "main",
+      "adoption_revision": "d71afcbb84369e1e7bb81ed64670a6fc52f6c732",
+      "merge_revision": "d71afcbb84369e1e7bb81ed64670a6fc52f6c732"
+    },
+    {
+      "repository": "subculture-collective/remix-reel",
+      "media": [
+        "video"
+      ],
+      "adoption": "core",
+      "mode": "api",
+      "rollout": "reviewed-pr",
+      "release_file": "deploy/core-release.json",
+      "engine_file": "deploy/archive-core.env",
+      "modules": {
+        "catalog": "1",
+        "video": "1"
+      },
+      "checks": [
+        [
+          "make",
+          "verify"
+        ]
+      ],
+      "adoption_status": "merged",
+      "adoption_ref": "main",
+      "adoption_revision": "d71afcbb84369e1e7bb81ed64670a6fc52f6c732",
+      "merge_revision": "d71afcbb84369e1e7bb81ed64670a6fc52f6c732"
+    },
+    {
+      "repository": "subculture-collective/dj-screw",
+      "media": [
+        "audio"
+      ],
+      "adoption": "package",
+      "mode": "viewer",
+      "rollout": "reviewed-pr",
+      "package_file": "web/package.json",
+      "lock_file": "web/pnpm-lock.yaml",
+      "release_file": "deploy/viewer-release.json",
+      "core_file": "deploy/core-release.json",
+      "core_engine_file": "deploy/archive-core.env",
+      "modules": {
+        "catalog": "1",
+        "audio": "1",
+        "source_catalog": "1",
+        "source_discovery": "1",
+        "source_artist_photos": "1",
+        "source_artist_media": "1"
+      },
+      "checks": [
+        [
+          "make",
+          "verify"
+        ]
+      ],
+      "adoption_status": "merged",
+      "adoption_ref": "main",
+      "adoption_revision": "2e626e6321e387cac9f1fea6bd3414899205d752",
+      "merge_revision": "2e626e6321e387cac9f1fea6bd3414899205d752"
+    },
+    {
+      "repository": "subculture-collective/dj-screw",
+      "media": [
+        "audio"
+      ],
+      "adoption": "core",
+      "mode": "api",
+      "rollout": "reviewed-pr",
+      "release_file": "deploy/core-release.json",
+      "engine_file": "deploy/archive-core.env",
+      "modules": {
+        "catalog": "1",
+        "audio": "1",
+        "source_catalog": "1",
+        "source_discovery": "1",
+        "source_artist_photos": "1",
+        "source_artist_media": "1"
+      },
+      "checks": [
+        [
+          "make",
+          "verify"
+        ]
+      ],
+      "adoption_status": "merged",
+      "adoption_ref": "main",
+      "adoption_revision": "2e626e6321e387cac9f1fea6bd3414899205d752",
+      "merge_revision": "2e626e6321e387cac9f1fea6bd3414899205d752"
     }
   ]
 }
