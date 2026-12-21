@@ -9,7 +9,8 @@ media identities, search indexes, and shared playback schedules.
 
 The branded apps own their frontend source, design, and deployment in separate
 repositories: Anarchist Archive (`arkhiv-anarchist`), Riot Grrrl Zine Archive,
-Dedhed, Bill Nye TV, and Democracy Now! TV. Arkhiv supplies a versioned headless
+Chicago Labor Archive, Lineage, Dedhed, Woodroom (`dj-screw`), Bill Nye TV,
+Democracy Now! TV, and Remix Reel. Arkhiv supplies a versioned headless
 engine and optional shared viewer components. Updating the engine does not
 replace a brand's interface.
 

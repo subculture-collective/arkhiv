@@ -16,10 +16,10 @@ for _attempt in {1..20}; do
   sleep 0.2
 done
 html=$(docker exec "$fixture" wget -q -T 2 -O - http://127.0.0.1:8080/)
-grep -Fq 'Seven archives with their own names.' <<< "$html"
+grep -Fq 'Nine archives with their own names.' <<< "$html"
 grep -Fq 'href="https://arkhiv.subcult.tv/"' <<< "$html"
 grep -Fq 'name="twitter:card" content="summary_large_image"' <<< "$html"
-for site in anarchist-archive riot-grrrl cla lineage dedhed bill-nye democracy-now; do
+for site in anarchist-archive riot-grrrl cla lineage dedhed woodroom bill-nye democracy-now remix-reel; do
   grep -Fq "href=\"https://$site.subcult.tv/\"" <<< "$html"
 done
 # Cloudflare rewrites email addresses in HTML, so the live page would no longer

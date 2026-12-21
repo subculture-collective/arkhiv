@@ -16,7 +16,7 @@ mockup and website rules are in Studio, `studio/brands/arkhiv/WEBSITE.md`.
 The job waits for the existing application/database verification and checks the
 owned curation gate before activation. PRs build the actual image and run
 `scripts/check-seo-image.sh`: nginx, the headline, canonical URL, large preview
-card, all seven archive links, icons, fonts, preview image and a 404 for retired
+card, all nine archive links, icons, fonts, preview image and a 404 for retired
 catalog paths. The image also checks its own `/healthz` endpoint.
 
 ## Almaz registration and first adoption
