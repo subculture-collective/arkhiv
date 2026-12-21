@@ -1,7 +1,7 @@
 # Arkhiv product page
 
 The static page served at <https://arkhiv.subcult.tv/>: what the engine keeps,
-how releases work, and links to the seven archives that run on it. It follows
+how releases work, and links to the nine archives that run on it. It follows
 the Diagram layout selected on 13 November 2026; the reviewed mockup and the
 website rules are in Studio (`studio/brands/arkhiv/WEBSITE.md`).
 
