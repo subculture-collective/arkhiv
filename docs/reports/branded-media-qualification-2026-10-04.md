@@ -1,7 +1,7 @@
 # Private branded media checks, 2026-10-04 UTC
 
 These checks use independently restored donor databases and retained media on
-Kuznya. All previews are loopback-only. No acquisition, public cutover, approval
+the CI VM. All previews are loopback-only. No acquisition, public cutover, approval
 expansion or production restart occurred. Browser evidence uses isolated Chromium;
 iOS and Android devices are unavailable in this Linux environment.
 
@@ -51,10 +51,10 @@ attempts remain alongside the corrected previews and receipts.
 ## Print rollback with retained images
 
 The actual running original print and Riot Grrrl API/frontend images were exported
-read-only from Almaz and loaded on Kuznya. Their image IDs matched exactly. The
+read-only from the production server and loaded on the CI VM. Their image IDs matched exactly. The
 retained image archive is 96,316,416 bytes, SHA-256
 `d8015d28a7883f9391987789c60f4298f459a9373d2cd4fc0e01666b1a3b9bca`.
-Existing Almaz containers were neither stopped nor restarted.
+Existing production-server containers were neither stopped nor restarted.
 
 Each current private qualification database was checkpointed before a further
 upgrade. Separate new PostgreSQL instances restored these checkpoints with
@@ -121,7 +121,7 @@ remain separate gates.
 
 ## Local video consumer
 
-All 100 Bill Nye originals were restored from the independent NUC archive and
+All 100 Bill Nye originals were restored from the independent backup-host archive and
 passed their retained checksums. Their total is 13,763,456,996 bytes, within the
 reviewed 16 GiB cap. The separate collection-only database was restored and
 migrated before starting source `d77639cdbff9a09766b51cfbf4dba668232c77e7`;

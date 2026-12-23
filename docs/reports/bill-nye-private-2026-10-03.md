@@ -33,17 +33,17 @@ decoding the second original. An intentional local pause left the other session
 playing; the paused session exposed Rejoin current program. These controls did
 not change the stored schedule.
 
-Independent recovery receipt `20261003T044829Z` lives on NUC at
-`/home/onnwee/Backups/vhness-private-pilot/20261003T044829Z`. Its 14,503,884-byte
+Independent recovery receipt `20261003T044829Z` lives on the backup host at
+`~/Backups/vhness-private-pilot/20261003T044829Z`. Its 14,503,884-byte
 metadata dump has SHA-256
 `610a2cbd27ce3ac6a9e9fa70d318ea6d37537f1333ce64228581eed51b3dbfd4`.
-All 11 table fingerprints matched local and NUC disposable restores. Every raw
+All 11 table fingerprints matched local and backup-host disposable restores. Every raw
 snapshot passed its stored SHA-256 check. The preservation archive has SHA-256
 `d6b5d5707deffc4ab5548cd61486fe2b447453870c4f7ee1fc9b79d15a3aba1d`;
 both extracted Bill Nye originals matched their recorded SHA-256 values.
 
 The verified candidate binary and frontend then served that independently
-restored database and the extracted originals on NUC, through a loopback API
+restored database and the extracted originals on the backup host, through a loopback API
 and an SSH forward. With Archive.org blocked, the restored library rendered,
 Flight played and sought at beginning/middle/end, and the restored local channel
 changed to Earth's Crust at 04:59:01 UTC. Actual restored video/audio decoding

@@ -74,16 +74,16 @@ checkpoint has SHA-256
 All 100 Bill Nye originals were verified again after transfer: 13,763,456,996
 bytes, within the approved 16 GiB cap and 1 GiB reserve.
 
-Spektr I/O pressure blocked initialization of the first unused candidate
+Disk I/O pressure blocked initialization of the first unused candidate
 database and slowed its media copy. Only that task’s media copy was cancelled;
 the partial destination and failed startup evidence remain. The active new
-metadata and media use Almaz’s root volume. Existing print/video/music stores,
+metadata and media use the production server's root volume. Existing print/video/music stores,
 services and backups were not relocated or deleted. The unused first candidate
 is stopped with its data retained; the active database remains separate.
 
 The post-replay public checkpoint `public-20261004T084653Z` contains four databases.
-It reached NUC with matching hashes and was fetched from that independent host
-into fresh Kuznya databases. Every recorded public and imported source table
+It reached the backup host with matching hashes and was fetched from that independent host
+into fresh CI-VM databases. Every recorded public and imported source table
 count matched. Restored public services returned the same 6,707/100/6,582/23 item
 counts, denied operator access, exposed no audio, served the same original PDF
 hash and Bill Nye range bytes, and denied local Democracy Now! relay. All 23
@@ -92,7 +92,7 @@ withdrawing a review in the isolated restore caused the actual maintenance
 operator to reject replay before changing schedules; the review was restored.
 
 Monitoring, seven-day replay planning and bounded independent backups passed
-actual first runs. Their Almaz timers are enabled: monitoring every five minutes,
+actual first runs. Their production-server timers are enabled: monitoring every five minutes,
 replay at 00:10 UTC and backup at 00:30 UTC. The monitor passed a natural timer
 activation. Daily timer next-run times were inspected; a natural daily cycle and
 long-term reliability remain unobserved. Checkpoints have a 16 GiB cap, 2 GiB
@@ -108,7 +108,7 @@ The adoption branches remain in review; registry activation and hosted checks
 must be tracked separately from the already observed public deployment.
 
 Private deployment receipts live under
-`/mnt/spektr/server/data/arkhiv-platform-20261004/qualification` on Almaz.
+`$DATA_ROOT/arkhiv-platform-20261004/qualification` on the production server.
 [The reviewed ingress configuration](../../deploy/public-sites.Caddyfile)
 preserves the Anarchist route and legacy document/asset APIs. Ingress rollback
 must reverse only the owned Arkhiv/brand blocks after checking current hashes;

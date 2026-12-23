@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "observed_at": "2026-10-03T18:00:42.749690+00:00",
-  "host": "kvant",
+  "host": "development host",
   "consumers": [
     {
       "repository": "subculture-collective/arkhiv",
@@ -93,7 +93,7 @@
       },
       "mounts": [
         {
-          "source": "/home/onnwee/.local/state/vhness/standalone/white-label/media",
+          "source": "~/.local/state/vhness/standalone/white-label/media",
           "target": "/media",
           "read_only": true
         }
@@ -110,7 +110,7 @@
       },
       "mounts": [
         {
-          "source": "/home/onnwee/.local/state/vhness/standalone/democracy-now/media",
+          "source": "~/.local/state/vhness/standalone/democracy-now/media",
           "target": "/media",
           "read_only": true
         }
@@ -127,7 +127,7 @@
       },
       "mounts": [
         {
-          "source": "/home/onnwee/.local/state/vhness/private-pilot/media",
+          "source": "~/.local/state/vhness/private-pilot/media",
           "target": "/media",
           "read_only": true
         }
@@ -137,7 +137,7 @@
   "limitations": [
     "No separate print/audio template repositories found in the authenticated organization inventory; use Arkhiv/Dedhed engine donors and create the neutral combined app in VHNESS.",
     "Dedhed historical loopback port 18577 refused connections; existing isolated Dedhed preview remains running.",
-    "NUC SSH succeeded; no archive-named running containers/timers were observed. Independent backup byte verification is a later qualification task.",
+    "SSH to the backup host succeeded; no archive-named running containers/timers were observed. Independent backup byte verification is a later qualification task.",
     "The public HTTP API remained inaccessible from this client; Docker labels and mounts supply current print deployment ownership. Backup directory inventory does not prove restored bytes or current public data behavior."
   ],
   "donors": [
@@ -287,9 +287,9 @@
   ],
   "runtime_followup": {
     "observed_at": "2026-10-03T23:00:00Z",
-    "print_host": "almaz",
-    "compose_root": "/mnt/spektr/server/data/arkhiv",
-    "primary_archive": "/mnt/spektr/server/data/arkhiv/pilot",
+    "print_host": "production server",
+    "compose_root": "$DATA_ROOT/arkhiv",
+    "primary_archive": "$DATA_ROOT/arkhiv/pilot",
     "public_api": {
       "container": "arkhiv-pilot-public-api-1",
       "revision": "85f100f20b3f2260f852108aa47863908fb8814e",
@@ -316,8 +316,8 @@
       "arkhiv-restore"
     ],
     "independent_backup": {
-      "host": "nuc",
-      "root": "/home/onnwee/backups/arkhiv",
+      "host": "backup host",
+      "root": "~/backups/arkhiv",
       "latest_observed_directory": "auto-20261003T202905Z",
       "byte_verification": "deferred to migration qualification"
     },
@@ -332,7 +332,7 @@
   },
   "current_release_qualification": {
     "observed_at": "2026-10-06T07:10:55.263052+00:00",
-    "host": "sputnik",
+    "host": "Linux workstation",
     "consumer_heads": [
       {
         "repository": "subculture-collective/bill-nye-tv",
@@ -351,7 +351,7 @@
         "frontend_ownership": "consumer",
         "backend_ownership": "independent headless pin",
         "source_gate": "make verify passed with frozen registry lock; subsequent library qualification branch adds documentation only",
-        "hosted_ci": "owner-waived while Kvant is down",
+        "hosted_ci": "owner-waived while the development host is down",
         "deployment": "not changed by this adoption",
         "adoption_state": "merged",
         "qualification_ref": "docs/library-qualification",
@@ -375,7 +375,7 @@
         "frontend_ownership": "consumer",
         "backend_ownership": "independent headless pin",
         "source_gate": "make verify passed with frozen registry lock; subsequent library qualification branch adds documentation only",
-        "hosted_ci": "owner-waived while Kvant is down",
+        "hosted_ci": "owner-waived while the development host is down",
         "deployment": "not changed by this adoption",
         "adoption_state": "merged",
         "qualification_ref": "docs/library-qualification",
@@ -399,7 +399,7 @@
         "frontend_ownership": "consumer",
         "backend_ownership": "independent headless pin",
         "source_gate": "make verify passed with frozen registry lock; subsequent library qualification branch adds documentation only",
-        "hosted_ci": "owner-waived while Kvant is down",
+        "hosted_ci": "owner-waived while the development host is down",
         "deployment": "not changed by this adoption",
         "adoption_state": "merged",
         "qualification_ref": "docs/library-qualification",
@@ -423,7 +423,7 @@
         "frontend_ownership": "consumer",
         "backend_ownership": "native; shared-core cutover unactivated",
         "source_gate": "make verify passed with frozen registry lock and disposable database; incoming merged favorite-warning and backup changes preserved and reverified",
-        "hosted_ci": "owner-waived while Kvant is down",
+        "hosted_ci": "owner-waived while the development host is down",
         "deployment": "not changed by this adoption",
         "adoption_state": "ready follow-up"
       },
@@ -444,7 +444,7 @@
         "frontend_ownership": "consumer",
         "backend_ownership": "native; shared-core cutover unactivated",
         "source_gate": "make verify passed with frozen registry lock and disposable database; incoming merged favorite-warning and backup changes preserved and reverified",
-        "hosted_ci": "owner-waived while Kvant is down",
+        "hosted_ci": "owner-waived while the development host is down",
         "deployment": "not changed by this adoption",
         "adoption_state": "ready follow-up"
       },
@@ -465,7 +465,7 @@
         "frontend_ownership": "consumer",
         "backend_ownership": "native; shared-core cutover unactivated",
         "source_gate": "make verify passed with frozen registry lock and disposable database; incoming merged favorite-warning and backup changes preserved and reverified",
-        "hosted_ci": "owner-waived while Kvant is down",
+        "hosted_ci": "owner-waived while the development host is down",
         "deployment": "not changed by this adoption",
         "adoption_state": "ready follow-up"
       }
@@ -479,7 +479,7 @@
   "release_qualification_history": [
     {
       "observed_at": "2026-10-06T06:23:42.984729+00:00",
-      "host": "sputnik",
+      "host": "Linux workstation",
       "consumer_heads": [
         {
           "repository": "subculture-collective/bill-nye-tv",
@@ -498,7 +498,7 @@
           "frontend_ownership": "consumer",
           "backend_ownership": "independent headless pin",
           "source_gate": "full make verify passed in isolated frozen-lock snapshot; subsequent changes are documentation only",
-          "hosted_ci": "owner-waived while Kvant is down",
+          "hosted_ci": "owner-waived while the development host is down",
           "deployment": "not changed by this adoption"
         },
         {
@@ -518,7 +518,7 @@
           "frontend_ownership": "consumer",
           "backend_ownership": "independent headless pin",
           "source_gate": "full make verify passed in isolated frozen-lock snapshot; subsequent changes are documentation only",
-          "hosted_ci": "owner-waived while Kvant is down",
+          "hosted_ci": "owner-waived while the development host is down",
           "deployment": "not changed by this adoption"
         },
         {
@@ -538,7 +538,7 @@
           "frontend_ownership": "consumer",
           "backend_ownership": "independent headless pin",
           "source_gate": "full make verify passed in isolated frozen-lock snapshot; subsequent changes are documentation only",
-          "hosted_ci": "owner-waived while Kvant is down",
+          "hosted_ci": "owner-waived while the development host is down",
           "deployment": "not changed by this adoption"
         },
         {
@@ -558,7 +558,7 @@
           "frontend_ownership": "consumer",
           "backend_ownership": "native; shared-core cutover unactivated",
           "source_gate": "full make verify passed in isolated frozen-lock snapshot; subsequent changes are documentation only",
-          "hosted_ci": "owner-waived while Kvant is down",
+          "hosted_ci": "owner-waived while the development host is down",
           "deployment": "not changed by this adoption"
         },
         {
@@ -578,7 +578,7 @@
           "frontend_ownership": "consumer",
           "backend_ownership": "native; shared-core cutover unactivated",
           "source_gate": "full make verify passed in isolated frozen-lock snapshot; subsequent changes are documentation only",
-          "hosted_ci": "owner-waived while Kvant is down",
+          "hosted_ci": "owner-waived while the development host is down",
           "deployment": "not changed by this adoption"
         },
         {
@@ -598,7 +598,7 @@
           "frontend_ownership": "consumer",
           "backend_ownership": "native; shared-core cutover unactivated",
           "source_gate": "full make verify passed in isolated frozen-lock snapshot; subsequent changes are documentation only",
-          "hosted_ci": "owner-waived while Kvant is down",
+          "hosted_ci": "owner-waived while the development host is down",
           "deployment": "not changed by this adoption"
         }
       ],

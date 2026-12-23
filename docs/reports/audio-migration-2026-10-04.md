@@ -1,7 +1,7 @@
 # Private music migration and interface checks, 2026-10-04 UTC
 
 The common engine imported eleven retained Dedhed recordings from the independent
-NUC pilot backup. Two already reviewed private recordings received playback
+pilot backup on the backup host. Two already reviewed private recordings received playback
 access. No download, public relay, acquisition or active common schedule was
 approved. The original station state remains in the donor dump and complete
 four-table export.
@@ -40,8 +40,8 @@ Try again loaded Cornell with all three reviewed sections and no alert. Download
 resolution and a different collection scope returned 404; approved audio
 resolution returned 200.
 
-The corrected common database and complete retained media were backed up to NUC,
-read back, then restored into `platform_v3_recovery` on Kuznya. All 24 table
+The corrected common database and complete retained media were backed up to the backup host,
+read back, then restored into `platform_v3_recovery` on the CI VM. All 24 table
 counts matched: eleven catalog items/representations, twelve raw snapshots,
 two audio assets and their histories, and eight schema versions. The recovery
 archive is 603,443,200 bytes, SHA-256

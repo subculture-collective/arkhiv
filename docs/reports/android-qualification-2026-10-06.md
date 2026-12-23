@@ -1,6 +1,6 @@
 # Android qualification, October 6, 2026
 
-The owner approved SDK/image licenses and a 12 GiB setup allowance. Sputnik now
+The owner approved SDK/image licenses and a 12 GiB setup allowance. The Linux workstation now
 has the checksum-verified Android command-line tools and API 35 Google APIs
 x86_64 revision 9 image. Two independent Android 15 AVDs booted through KVM and
 opened in T3's Device panel. SDK and allocated AVD storage measured about 7.4 GiB;

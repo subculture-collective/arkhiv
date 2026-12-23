@@ -65,7 +65,7 @@ restore check. The dump itself uses PostgreSQL's consistent snapshot.
 All actions share a blocking maintenance lock. Jobs queue behind the current
 owner; do not delete or bypass that lock. The checkpoint budget fails closed and
 requires an operator retention review when exhausted. It never prunes recovery
-artifacts. Almaz's public deployment uses a 16 GiB checkpoint cap, 2 GiB write
+artifacts. The production server's public deployment uses a 16 GiB checkpoint cap, 2 GiB write
 allowance and 1 GiB free-space reserve.
 
 The installed services run as `onnwee` with `Type=oneshot`, `UMask=0077`,

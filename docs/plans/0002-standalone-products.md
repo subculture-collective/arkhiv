@@ -97,7 +97,7 @@ The preservation authorization remains exactly `01 Flight.mp4` and
 `02 Earth's Crust.mp4`: 274,780,857 bytes, a 512 MiB collection budget, and a
 1 GiB free-space reserve. Originals stay under
 `~/.local/state/vhness/private-pilot/media/bill-nye`; independent backups stay
-under `/home/onnwee/Backups/vhness-private-pilot` on NUC. This split does not
+under `~/Backups/vhness-private-pilot` on the backup host. This split does not
 expand the manifest or move originals. Complete catalog metadata may describe
 other episodes, but playback eligibility reflects approved assets. Unknown
 episode dates remain unknown.
@@ -106,7 +106,7 @@ episode dates remain unknown.
 
 Read-only inspection on 2026-10-03 found four Democracy Now! assets and fifteen
 Bill Nye reference images in the main checkout at
-`/home/onnwee/Work/Subcult/vhness/democracy-now/` and `bill-nye/`. They are
+`~/Work/Subcult/vhness/democracy-now/` and `bill-nye/`. They are
 currently untracked there; fetched remote `main` does not contain them.
 Preserve those originals and unrelated checkout state.
 

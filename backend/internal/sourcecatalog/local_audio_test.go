@@ -54,7 +54,7 @@ func receiptFor(t *testing.T, collection string, files map[string][]byte) (*Reco
 	for path, data := range files {
 		listed = append(listed, RecoveredFile{Path: path, Bytes: int64(len(data)), SHA256: domain.Digest(data)})
 	}
-	raw, err := json.Marshal(map[string]any{"collection": collection, "host": "nuc", "location": "/home/onnwee/Backups/" + collection, "verified_at": time.Date(2026, 11, 21, 12, 0, 0, 0, time.UTC), "files": listed})
+	raw, err := json.Marshal(map[string]any{"collection": collection, "host": "backup-host", "location": "/home/user/Backups/" + collection, "verified_at": time.Date(2026, 11, 21, 12, 0, 0, 0, time.UTC), "files": listed})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -259,16 +259,16 @@ func TestLocalSourceAudioKeepsDemocracyStreaming(t *testing.T) {
 
 func TestParseRecoveryReceipt(t *testing.T) {
 	sha := domain.Digest([]byte("x"))
-	valid := `{"collection":"c","host":"nuc","location":"/backup/c","verified_at":"2026-11-21T12:00:00Z","files":[{"path":"item/Track.. name.mp3","bytes":1,"sha256":"` + sha + `"}]}`
+	valid := `{"collection":"c","host":"backup-host","location":"/backup/c","verified_at":"2026-11-21T12:00:00Z","files":[{"path":"item/Track.. name.mp3","bytes":1,"sha256":"` + sha + `"}]}`
 	receipt, err := ParseRecoveryReceipt([]byte(valid), "c")
 	if err != nil || receipt.SHA256() != domain.Digest([]byte(valid)) {
 		t.Fatal(receipt, err)
 	}
 	for name, raw := range map[string]string{
 		"other collection": strings.Replace(valid, `"collection":"c"`, `"collection":"d"`, 1),
-		"no host":          strings.Replace(valid, `"host":"nuc"`, `"host":" "`, 1),
+		"no host":          strings.Replace(valid, `"host":"backup-host"`, `"host":" "`, 1),
 		"no time":          strings.Replace(valid, `"verified_at":"2026-11-21T12:00:00Z",`, "", 1),
-		"no files":         `{"collection":"c","host":"nuc","location":"/backup/c","verified_at":"2026-11-21T12:00:00Z","files":[]}`,
+		"no files":         `{"collection":"c","host":"backup-host","location":"/backup/c","verified_at":"2026-11-21T12:00:00Z","files":[]}`,
 		"traversal":        strings.Replace(valid, "item/Track", "../Track", 1),
 		"absolute":         strings.Replace(valid, "item/Track", "/item/Track", 1),
 		"unclean":          strings.Replace(valid, "item/Track", "item//Track", 1),

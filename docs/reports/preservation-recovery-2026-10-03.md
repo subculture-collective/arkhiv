@@ -27,7 +27,7 @@ A live local HTTP request returned 206 with exactly the requested 16 bytes. Thes
 are generated adapter fixtures. This initial receipt preceded activation of the
 owner-approved Bill Nye sample described below.
 
-Independent recovery receipt `20261003T041215Z` on NUC restored a 4,697,101-byte
+Independent recovery receipt `20261003T041215Z` on the backup host restored a 4,697,101-byte
 PostgreSQL dump with SHA-256
 `eb24e85ab60ecc0fc8b5a075436a79bb07ed73ca258686bc1b39430cdb37859c`.
 All 11 table fingerprints matched the isolated local baseline; 196 raw snapshots
@@ -35,7 +35,7 @@ passed exact byte/hash validation. The preserved media archive had SHA-256
 `7175578edc7ccd4a55a3d47b0f3076cfc2b1f199d9c4c173b8336d63c9989160`.
 Both extracted independent originals matched their recorded SHA-256 values.
 Evidence is under `~/.local/state/vhness/private-pilot/backups/20261003T041215Z`
-and `/home/onnwee/Backups/vhness-private-pilot/20261003T041215Z` on NUC.
+and `~/Backups/vhness-private-pilot/20261003T041215Z` on the backup host.
 This receipt captures partial item metadata with the full 6,626-identity queue;
 it does not prove complete item metadata coverage.
 
@@ -52,7 +52,7 @@ qualification below records actual playback, seeking, synchronized transitions,
 source-blocked rendering, and independently restored application playback.
 Continuous full-episode source viewing remains a separate check. Optional remux/transcode and
 caption-sidecar acquisition are not implemented; compatible originals need none
-for the generated sample. The owner subsequently selected the Bill Nye archive and approved two source MP4s, a 512 MiB budget, 1 GiB reserve, the pilot media directory, and independent NUC backup. See [the Bill Nye qualification report](bill-nye-private-2026-10-03.md) for
+for the generated sample. The owner subsequently selected the Bill Nye archive and approved two source MP4s, a 512 MiB budget, 1 GiB reserve, the pilot media directory, and independent backup-host backup. See [the Bill Nye qualification report](bill-nye-private-2026-10-03.md) for
 acquisition and measured recovery evidence.
 
 VHNESS foundation CI runs 12116/12117 and streaming-player CI runs 12120/12121

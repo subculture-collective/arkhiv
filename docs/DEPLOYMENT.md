@@ -95,7 +95,7 @@ The owner expanded Bill Nye preservation on 2026-10-03 to all 100 source MP4s,
 13,763,456,996 bytes, after primary and independent capacity checks. The reviewed
 budget is 16 GiB with a 1 GiB reserve. Originals stay under
 `~/.local/state/vhness/private-pilot/media/bill-nye`; independent backups stay
-under `/home/onnwee/Backups/vhness-private-pilot` on NUC. AVI duplicates are not
+under `~/Backups/vhness-private-pilot` on the backup host. AVI duplicates are not
 acquired. `review-budget` requires matching previous limits and authorization
 notes, records budget history, and leaves policy/source identity unchanged.
 Implicit changes remain rejected.

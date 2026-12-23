@@ -1,8 +1,8 @@
 # Public deployment by dispatch
 
-`deploy-public` is a `workflow_dispatch` in this repository that runs on Almaz's
+`deploy-public` is a `workflow_dispatch` in this repository that runs on the production server's
 own Gitea runner (label `almaz`). It resolves a plan with
-`scripts/deploy_plan.py` and hands it, over SSH, to a forced command on Almaz
+`scripts/deploy_plan.py` and hands it, over SSH, to a forced command on the production server
 that runs `scripts/public_deploy.py` as the deployment owner. Design and
 decisions: [plan 0006](../plans/0006-automated-update-and-deploy.md).
 
@@ -17,7 +17,7 @@ service, so the two paths cannot replace the same container.
 
 1. The plan names, per compose service, the image that the owning repository
    published for its current `main` commit (`<registry>/<name>:<40-hex>`).
-2. On Almaz the script takes `~/.local/state/arkhiv-deploy/deploy.lock` and,
+2. On the production server the script takes `~/.local/state/arkhiv-deploy/deploy.lock` and,
    for the platform target, the maintenance lock the monitor, replay and backup
    jobs share. It pulls every image, refuses any whose
    `org.opencontainers.image.revision` label differs from the planned revision,
@@ -37,7 +37,7 @@ Receipts, overlays and rollback overlays live under
 `~/.local/state/arkhiv-deploy/deploys/<timestamp>-<target>/`. Previous images
 are never deleted. `--dry-run` pulls, verifies and reports without swapping.
 
-## Host installation (Almaz, as `onnwee`)
+## Host installation (the production server, as `onnwee`)
 
 ```sh
 install -d -m 700 ~/.local/state/arkhiv-deploy
@@ -50,11 +50,11 @@ Add the deploy key to `~/.ssh/authorized_keys` with the forced command and no
 other capabilities:
 
 ```
-command="/home/onnwee/.local/bin/arkhiv-deploy-entry",restrict ssh-ed25519 AAAA... arkhiv-deploy
+command="~/.local/bin/arkhiv-deploy-entry",restrict ssh-ed25519 AAAA... arkhiv-deploy
 ```
 
 Store the private half as the repository secret `ALMAZ_DEPLOY_KEY`. The job
-pins Almaz's host key from `deploy/almaz.known_hosts`. Rotate by replacing the
+pins the production server's host key from the repository variable `DEPLOY_KNOWN_HOSTS`. Rotate by replacing the
 `authorized_keys` line and the secret together; the old key stops working at
 once.
 
@@ -66,7 +66,7 @@ SHA-256 of the script that ran.
 
 Each receipt lists, per service, `rollback_command`: the same `compose up`
 with that service's `*.rollback.json` overlay, which restores the previous
-image id. Run it as `onnwee` on Almaz for the services to revert, newest first.
+image id. Run it as `onnwee` on the production server for the services to revert, newest first.
 Receipts from runs before 2026-11-14 may also list core swaps and migrations.
 Do not replay those core rollback commands: the fleet-deploy receiver now owns
 each core, and its own receipts and rollback apply. Database migrations are

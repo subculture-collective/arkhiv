@@ -137,7 +137,7 @@ explicit publication reviews with the separate operator identity.
 
 ## Automatic core deploys
 
-On Almaz the platform core is the `archive-core` service in the shared
+On the production server the platform core is the `archive-core` service in the shared
 `arkhiv-platform-public-20261004` Compose project, with database `arkhiv`. It
 serves the `anarchist-zines`, `bill-nye` and `democracy_now_vid` collections at
 `https://arkhiv-api.subcult.tv` and under `/api/` on `arkhiv.subcult.tv`; the
@@ -165,7 +165,7 @@ repository variable `CORE_DEPLOY_ENABLED` is `true`. The job:
 3. sends the image as service `archive-core` through the `arkhiv-core`
    fleet-deploy receiver profile, using the `production` environment secrets
    `HOMELAB_CORE_DEPLOY_KEY` and `HOMELAB_KNOWN_HOSTS`, unless the receiver
-   already holds it, then runs `deploy REVISION`. On Almaz the receiver backs up
+   already holds it, then runs `deploy REVISION`. On the production server the receiver backs up
    `arkhiv`, runs `operator migrate` with the new image, swaps `archive-core`,
    runs the checks and restores the previous image if they fail;
 4. fails with an annotation when the receiver refuses or rolls back, and

@@ -23,7 +23,7 @@ for site in anarchist-archive riot-grrrl cla lineage dedhed woodroom bill-nye de
   grep -Fq "href=\"https://$site.subcult.tv/\"" <<< "$html"
 done
 # Cloudflare rewrites email addresses in HTML, so the live page would no longer
-# match the image and the Almaz receiver would roll the deploy back.
+# match the image and the production-server receiver would roll the deploy back.
 for page in / /404.html; do
   if docker exec "$fixture" wget -q -T 2 -O - "http://127.0.0.1:8080$page" 2>/dev/null \
     | grep -Eq '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]'; then

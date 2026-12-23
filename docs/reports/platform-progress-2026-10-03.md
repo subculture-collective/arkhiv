@@ -15,15 +15,15 @@ The [shared video qualification report](shared-video-upgrades-2026-10-03.md)
 records successful hosted publication, actual registry downloads, clean installs,
 consumer image builds, repeat-run proposal evidence and browser observations.
 The [dated inventory](../reference/platform-consumers.json) preserves the initial
-snapshot and a live print-runtime follow-up. Current Almaz labels identify the
+snapshot and a live print-runtime follow-up. Current production-server labels identify the
 public/private API revisions, archive mounts and active operator. System timers
-and the independent NUC backup directory were read without changing services.
+and the independent backup-host backup directory were read without changing services.
 Public HTTP access and backup-byte qualification remain separate limits.
 
 The broad device credential was not copied to CI. Separate package publish,
 package read and repository proposal credentials are stored privately outside
 Git. Existing public apps, previews, workers, timers, original archives and backup
-owners remain active. The temporary video proof apps are isolated on Kuznya with
+owners remain active. The temporary video proof apps are isolated on the CI VM with
 separate metadata databases and no acquisition workers or media mounts.
 
 Continue in dependency order from the [platform roadmap](../plans/0003-multimedia-roadmap.md).

@@ -1,7 +1,7 @@
 # Standalone product qualification — October 3, 2026
 
 Three independently deployable frontends use the shared VHNESS engine at revision
-`1980c704e7495557c06fb9e6ac63e47ecc244dab`. Private deployments on Kvant use
+`1980c704e7495557c06fb9e6ac63e47ecc244dab`. Private deployments on the development host use
 separate databases, credentials and immutable UTC replay schedules. Public ingress
 is not configured. VHNESS naming and its eventual identity remain undecided.
 
@@ -58,7 +58,7 @@ than inheriting the series upload date.
 
 ## Recovery and release artifacts
 
-NUC backup `20261003T063503Z` independently restored all 100 Bill Nye originals
+Backup-host backup `20261003T063503Z` independently restored all 100 Bill Nye originals
 plus two clearly generated adapter fixtures, with SHA-256 checks for all 102
 originals. The 13,764,433,920-byte preservation archive has SHA-256
 `0bf1aafe198e0b7926bf98d1f031ed89b444f10bddf20c0cdf35319ec6811beb`.
@@ -67,7 +67,7 @@ Its metadata was an earlier partial Democracy Now! checkpoint, not full coverage
 The completed inventory backup `20261003T065219Z` contains full source coverage.
 Its metadata dump SHA-256 is
 `449060e9106cc8a6d77590beacf17b19d4c4eaed5c3d4a072d3add7077b2bf3a`.
-Local and independent NUC restores matched all 12 table fingerprints, found zero
+Local and independent backup-host restores matched all 12 table fingerprints, found zero
 invalid raw snapshot hashes, and again verified all 102 preserved originals.
 The metadata completion job finished at 07:27:23 UTC.
 
@@ -91,7 +91,7 @@ The private qualified release directory is
 `~/.local/state/vhness/releases/standalone-20261003/qualified`.
 It contains pinned source archives, engine/product images, the two v2 dumps,
 deployment instructions, proof summaries and a SHA-256 manifest. Its independent
-copy is on NUC below `/home/onnwee/Backups/vhness-private-pilot/standalone-20261003/qualified`.
+copy is on the backup host below `~/Backups/vhness-private-pilot/standalone-20261003/qualified`.
 Credential values and media bodies are excluded from source and release Git
 commits. Preserved Bill Nye originals remain in the separate verified backup.
 
@@ -139,10 +139,10 @@ No fixture caption decision was persisted, and no source-provided caption
 availability is claimed. A catalog 503 and incorrect engine collection produced
 explicit unavailable states.
 
-The actual branded Bill Nye image ran on NUC against the independently restored
+The actual branded Bill Nye image ran on the backup host against the independently restored
 100-episode database and originals. With Archive.org blocked in that browser,
 episodes 1, 2 and 100 decoded and sought successfully through local media URLs.
-NUC's exhausted Docker network pool was not pruned or reconfigured: its bounded
+The backup host's exhausted Docker network pool was not pruned or reconfigured: its bounded
 disposable database uses network-none and a private Unix socket. The restored
 app binds loopback only.
 
@@ -175,4 +175,4 @@ receipts completed; its database, media, logs and immutable evidence remain.
 The three standalone previews are the current review targets. Raw machine
 receipts and screenshots live under `~/.local/state/vhness/standalone`.
 
-Final release checks: a reviewed template-image rollback and forward upgrade preserved all 6,582 catalog entries and the exact ongoing program. The final pinned Bill Nye image repeated NUC source-blocked decoding/seeking for episodes 1, 2 and 100. All 27 final release artifacts passed independent NUC SHA-256 verification. Compatible-MP4 adapter #20 and independent preservation qualification #21 are closed; their optional processing criteria were moved intact to #34.
+Final release checks: a reviewed template-image rollback and forward upgrade preserved all 6,582 catalog entries and the exact ongoing program. The final pinned Bill Nye image repeated backup-host source-blocked decoding/seeking for episodes 1, 2 and 100. All 27 final release artifacts passed independent backup-host SHA-256 verification. Compatible-MP4 adapter #20 and independent preservation qualification #21 are closed; their optional processing criteria were moved intact to #34.

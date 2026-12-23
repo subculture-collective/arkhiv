@@ -50,9 +50,9 @@ Full isolated `make verify` passed after the frontend fix and API-only registry
 registration, including Go race/database suites, packed consumer import,
 38 operator tests, frontend tests, typecheck, lint and production build.
 
-Private receipts live on Kuznya beneath
+Private receipts live on the CI VM beneath
 `/home/ci/.local/state/arkhiv-private-qualification/mixed-reference-572d50b/headless-core011`.
-Registry and hosted artifact copies live on Kvant under
+Registry and hosted artifact copies live on the development host under
 `~/.local/state/vhness/releases/core-0.1.1`.
 
 Public rollout remains in progress. Anarchist Archive's existing public catalog

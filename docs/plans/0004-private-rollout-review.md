@@ -23,7 +23,7 @@ existing DNS/ingress ownership before adding their routes.
 | Arkhiv neutral app | Common engine and viewer | Scoped mixed collections; independent read/play/download/schedule review per representation. No default public collection or acquisition. |
 | Video archive template | Published package and engine pin | Configurable distinct interface. A chosen collection keeps its own database, schedule, credentials and approved delivery policy. |
 | Democracy Now! | Published package and engine pin | Metadata retained locally; video streams directly from Archive.org. No application download, proxy, cache or transcoding. |
-| Bill Nye TV | Published package and engine pin | Approved 100 source MP4s, 13,763,456,996 bytes; 16 GiB cap and 1 GiB reserve. Independent NUC recovery and its own collection-only database. |
+| Bill Nye TV | Published package and engine pin | Approved 100 source MP4s, 13,763,456,996 bytes; 16 GiB cap and 1 GiB reserve. Independent backup-host recovery and its own collection-only database. |
 | Original print / arkhiv-alpha | Shared print components | Existing document/variant URLs, public allowlist, correction contact and automatic access policy remain in its backend. Latest independent backup contains 4,600 files and 3,822,509,172 archive bytes. |
 | Riot Grrrl | Shared print components | Separate archive, database, reviewed source/item policy and Riot interface. Latest independent backup contains 218 files and 948,567,360 archive bytes. |
 | Dedhed | Shared audio hook and timing helpers | Tape Shelf, calendar, original recording URLs and server schedule remain owned by Dedhed. Private reviewed audio only; public relay and subjective sound quality remain unapproved/unqualified. |

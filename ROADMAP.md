@@ -50,7 +50,7 @@ See [dated qualification](docs/reports/standalone-products-2026-10-03.md).
 The owner subsequently requested three deployable products: the configurable
 white-label app plus both branded apps. Bill Nye preservation now covers all
 100 source MP4s, 13,763,456,996 bytes, with an explicit 16 GiB reviewed budget,
-the existing 1 GiB reserve, and independent NUC recovery. The original two-file
+the existing 1 GiB reserve, and independent backup-host recovery. The original two-file
 pilot described below remains historical evidence. Source-only Democracy Now!
 policy is unchanged. See [deployment operations](docs/DEPLOYMENT.md).
 
@@ -69,7 +69,7 @@ The original optional preservation pilot selected two Bill Nye source MP4s:
 01 Flight and 02 Earth's Crust, totaling 274,780,857 bytes. The approved limit is
 512 MiB with a 1 GiB free-space reserve, stored below
 ~/.local/state/vhness/private-pilot/media/bill-nye and backed up independently
-on NUC below /home/onnwee/Backups/vhness-private-pilot. The selection does not
+on the backup host below ~/Backups/vhness-private-pilot. The selection does not
 change Democracy Now!'s streaming-only policy. See the dated preservation report
 for measured evidence and remaining qualification limits.
 

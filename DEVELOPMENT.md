@@ -82,7 +82,7 @@ the server hashes an original once and rehashes it when its file identity
 changes or after 24 hours, so Range requests and seeks do not reread it.
 Large-file performance has not been qualified.
 
-`scripts/recovery.py --host nuc --destination /home/onnwee/Backups/vhness-private-pilot`
+`scripts/recovery.py --host backup-host --destination ~/Backups/vhness-private-pilot`
 creates a consistent PostgreSQL custom dump, restores it to an isolated temporary
 local database, transfers it to the independent host, then restores the transferred
 copy in another isolated temporary database. Table fingerprints and exact raw
@@ -140,8 +140,8 @@ native transport works or the owner explicitly authorizes another browser.
 The owner selected `billnyethescienceguythecompleteseries-07-28-2021` and approved
 only `01 Flight.mp4` and `02 Earth's Crust.mp4` (274,780,857 bytes total).
 Collection `bill-nye` has a 512 MiB budget and 1 GiB free-space reserve; assets live
-under the private pilot's `media/bill-nye`, with independent NUC recovery under
-`/home/onnwee/Backups/vhness-private-pilot`. `scripts/bill_nye_pilot.py` checks the
+under the private pilot's `media/bill-nye`, with independent backup-host recovery under
+`~/Backups/vhness-private-pilot` (the scripts read the SSH host and absolute directory from `BACKUP_HOST` and `BACKUP_DIR`). `scripts/bill_nye_pilot.py` checks the
 exact source snapshot/file selection, imports two explicit file-based episodes,
 records review and manifests, acquires unchanged source MP4 derivatives, and runs
 integrity audit. It does not acquire the 100 AVI originals or the remaining MP4s.

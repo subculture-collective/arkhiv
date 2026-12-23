@@ -1,7 +1,7 @@
 # Private mixed interface checks
 
 Observed October 3, 2026 in America/Chicago (October 4 UTC). These checks use
-generated fixtures in a separate Kuznya database and archive. Real collection
+generated fixtures in a separate CI-VM database and archive. Real collection
 migration, music fidelity and public cutover remain separate gates.
 
 The neutral interface displays one catalog item with print, audio and video
@@ -17,15 +17,15 @@ Recording fixes: `a34ac11a84345456ac1b49d80e9c1603158d8ee4`, image
 `sha256:2fa91aafceb3bcf1f85bd86770a1c7de7244e92875cfdaf894b2059abc9709ba`.
 Both apps retain separate container owners and read-only archive mounts. They
 share only the task-owned synthetic database. Neither runs acquisition workers.
-Their loopback SSH forwards are `48571` and `48572` on Kvant.
+Their loopback SSH forwards are `48571` and `48572` on the development host.
 
 The synthetic source response retains all file entries and unknown fields. Its
 SHA-256 is `a5037d047a012889f82aae34bbdc1ba11ecebbb113c0fdeeaa1536f90480fef6`.
 Four originals and one continuous derivative total 1,099,908 bytes. Those five
-files were copied to the independent NUC disk, fetched into a separate Kuznya
+files were copied to the independent backup-host disk, fetched into a separate CI VM
 recovery directory, and compared by byte count and SHA-256. The recovery receipt
 is outside Git at `~/.local/state/vhness/mixed-reference-572d50b-recovery.json`
-on Kvant, SHA-256
+on the development host, SHA-256
 `fe7a75f49e5d35f69be11836108eea3ecf8ef1ebb2159c3b9dd45542f8c4a453`.
 This proves recovery of generated media; it does not prove a real archive or
 metadata database migration.

@@ -53,7 +53,7 @@ def main():
                 continue
             total = sum(counts.values())
             if total != worker['source_count']: raise RuntimeError('Coverage count differs from source discovery; operator reconciliation needed')
-            subprocess.run(['python3', str(REPO / 'scripts/recovery.py'), '--host', 'nuc', '--destination', '/home/onnwee/Backups/vhness-private-pilot', '--media', str(ROOT / 'media'), '--media-budget', str(args.media_budget)], check=True)
+            subprocess.run(['python3', str(REPO / 'scripts/recovery.py'), '--host', os.environ['BACKUP_HOST'], '--destination', os.environ['BACKUP_DIR'], '--media', str(ROOT / 'media'), '--media-budget', str(args.media_budget)], check=True)
             current['completed_at'] = datetime.now(timezone.utc).isoformat()
             (ROOT / 'evidence/inventory-complete.json').write_text(json.dumps(current, indent=2) + '\n')
             print('All discovered identities accounted for; complete metadata backup/restore passed. Rejected/unavailable items remain explicit.', flush=True)

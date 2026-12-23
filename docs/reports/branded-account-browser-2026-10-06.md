@@ -1,6 +1,6 @@
 # Branded account browser checks, October 6, 2026
 
-The native T3 collaborative browser exercised independently built SDK 0.4.2 consumer bundles against the owned loopback `vhness` preview on Sputnik. All used generated video records and the private RSA OIDC fixture with the separate personal database. The qualification copies selected `vhness-local-fixture`; the template's title came from the private site configuration. This shared qualification origin/deployment does not prove isolation between live products or synchronization across independent devices.
+The native T3 collaborative browser exercised independently built SDK 0.4.2 consumer bundles against the owned loopback `vhness` preview on the Linux workstation. All used generated video records and the private RSA OIDC fixture with the separate personal database. The qualification copies selected `vhness-local-fixture`; the template's title came from the private site configuration. This shared qualification origin/deployment does not prove isolation between live products or synchronization across independent devices.
 
 ## Bill Nye
 
@@ -18,4 +18,4 @@ The template signed in through its configured private deployment and displayed t
 
 ## Open acceptance
 
-Bill Nye #10, Democracy Now! #10 and template #9 remain open for independent-device sync/conflict/revocation and the remaining product-specific checks. Hosted CI is owner-waived during the Kvant outage. Live providers and public activation remain separate decisions. These desktop fixture checks do not prove audiovisual fidelity, actual Android/iOS behavior, live product deployment isolation or sustained operation.
+Bill Nye #10, Democracy Now! #10 and template #9 remain open for independent-device sync/conflict/revocation and the remaining product-specific checks. Hosted CI is owner-waived during the development-host outage. Live providers and public activation remain separate decisions. These desktop fixture checks do not prove audiovisual fidelity, actual Android/iOS behavior, live product deployment isolation or sustained operation.

@@ -12,7 +12,7 @@ The installed Volume Master 1.0.1 extension routes media elements through
 CORS are silent in that graph. The original media elements did not request CORS.
 A new media element in the same page therefore had the same failure.
 
-An isolated Zen 1.23.4b process on Sputnik reproduced the issue with the owner's
+An isolated Zen 1.23.4b process on the Linux workstation reproduced the issue with the owner's
 installed extension, without copying their browser profile or changing its
 settings. At one minute into the December 29, 2024 Billy Strings opening track,
 the original player produced zero-valued output samples. Reloading the same
