@@ -9,18 +9,18 @@ The release receipt is [core-release-0.4.0.json](../releases/core-release-0.4.0.
 All core 0.3.0 migration checksums remain unchanged; migrations 0013 and 0014 are
 additive. Source catalog module 1 is independent of media acquisition and reviews.
 
-The shared T3 launcher on Dozor passed `make verify && make test-integration`
+The shared T3 launcher on the monitoring host passed `make verify && make test-integration`
 using its owned disposable database. Hosted verification and curation passed
 for the merged source. Earlier `make verify-curation` passed 19 tests; this
 release changes no curation code.
 
 The tag-triggered
 [release attempt](https://git.subcult.tv/subculture-collective/arkhiv/actions/runs/15212)
-was canceled after the assigned Kuznya runner failed to start its first step.
+was canceled after the assigned CI-VM runner failed to start its first step.
 Runner logs reported cache writes failing with `no space left on device`.
 Unrelated runner jobs and storage were left in place.
 
-Publication used a clean detached checkout of the exact merged source on Dozor,
+Publication used a clean detached checkout of the exact merged source on the monitoring host,
 the official Dockerfile `core` target, and the agent registry identity with
 temporary authentication removed after the push. Image labels match source,
 version and artifact kind. The image contains no bundled frontend, Node or npm

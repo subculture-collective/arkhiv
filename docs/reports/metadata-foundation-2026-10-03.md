@@ -1,6 +1,6 @@
 # Metadata foundation evidence — 2026-10-03
 
-Host: Kvant. Source: `/home/onnwee/.t3/worktrees/vhness/t3code-8feb0f6c`.
+Host: the development host. Source: `~/.t3/worktrees/vhness/t3code-8feb0f6c`.
 Issues: #3–#7 and the source resolution contract for #8.
 
 The first `t3-dev --profile vhness verify` run found a timestamp assertion that

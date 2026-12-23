@@ -20,7 +20,7 @@ checks passed before merge. Integration coverage includes resumability, nested
 source authorization, unsupported files, snapshot changes, independent revocation
 protection and denial of acquisition, download, relay and scheduling permissions.
 
-Publication on Dozor used the official Dockerfile `core` target, matching
+Publication on the monitoring host used the official Dockerfile `core` target, matching
 source/version/artifact labels, a clean merged checkout and temporary agent
 authentication removed after publication. The image was pulled by registry
 digest and contains no frontend, Node, npm or `VHNESS_WEB`. The SDK tarball from

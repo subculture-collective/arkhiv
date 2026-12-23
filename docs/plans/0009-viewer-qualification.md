@@ -5,10 +5,10 @@ linked Bill Nye TV, Democracy Now! TV and template issues. Designs #110 and #111
 were accepted by the owner. Provider selection and public activation remain
 separate decisions.
 
-## Local evidence on Sputnik
+## Local evidence on the Linux workstation
 
 Source is the `feat/improve-video-viewing` worktree under
-`/home/onnwee/.t3/worktrees/arkhiv/t3code-e5a2f777`. Consumer source is on
+`~/.t3/worktrees/arkhiv/t3code-e5a2f777`. Consumer source is on
 `feat/viewer-feedback` in the three task-owned clones under
 `/tmp/arkhiv-consumers`. No public deployment was performed.
 
@@ -60,7 +60,7 @@ filters, sharing, favorites and optional account/chat behavior. Record source-pr
 fidelity and collection coverage separately where the issue requires them.
 
 Hosted verification runs 13476–13479 for the published source commit remained
-queued. Read-only runner discovery found the `kvant` and `kuznya` runners with
+queued. Read-only runner discovery found the development-host and CI-VM runners with
 `ubuntu-latest` labels offline. Other online runners carry unrelated production
 or host labels. Do not relabel or borrow those to force a pass. Hosted CI and the
 curation container workflow remain outstanding. Issues stay open until their
@@ -76,7 +76,7 @@ inspectable rendering evidence. Further browser qualification remains blocked.
 
 ## Temporary owner waiver for hosted CI
 
-The owner authorized skipping hosted CI while Kvant is down. This replaces the
+The owner authorized skipping hosted CI while the development host is down. This replaces the
 hosted-CI closure requirement during this outage. The passing local gates and
 independent restore evidence above remain applicable. Hosted checks are waived,
 not recorded as passing. Remaining browser qualification still applies.

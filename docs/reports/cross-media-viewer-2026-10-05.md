@@ -20,7 +20,7 @@ Arkhiv PR #117 owns the shared change. The earlier video PRs are merged.
   `make verify` passed, including frozen installation, pin checks, typecheck,
   lint, application tests and build.
 
-Hosted CI remains temporarily owner-waived while Kvant is unavailable.
+Hosted CI remains temporarily owner-waived while the development host is unavailable.
 `[skip ci]` titles and commits suppress new runs. The owner handles queued-run
 cancellation in the UI. This is not a hosted-CI pass or a deployment.
 

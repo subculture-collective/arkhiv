@@ -35,7 +35,7 @@ class AudioMigrationTests(unittest.TestCase):
         (backup / 'manifest.json').write_text(json.dumps(manifest))
         data = {'recordings': [row], 'source_snapshots': [{'sha256': source_hash, 'item_id': 'recording', 'raw': snapshot}], 'station_schedule': []}
         export = root / 'export.json'; export.write_text(json.dumps(data))
-        receipt = root / 'receipt.json'; receipt.write_text(json.dumps({'independent_host': 'nuc', 'restored_on': 'kuznya',
+        receipt = root / 'receipt.json'; receipt.write_text(json.dumps({'independent_host': 'backup-host', 'restored_on': 'ci-vm',
             'files_verified': len(manifest), 'dump_sha256': manifest['catalog.dump'], 'counts': {key: len(value) for key, value in data.items()}}))
         return backup, export, receipt, root / 'output', 'private-pilot'
 

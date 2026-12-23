@@ -1,7 +1,7 @@
 # Video library qualification — October 6, 2026
 
 Bill Nye TV, Democracy Now TV and the video archive template were exercised as
-separately built consumer bundles in the owned Sputnik mixed-media preview.
+separately built consumer bundles in the owned mixed-media preview on the Linux workstation.
 Their collection constants were changed only in qualification copies to use two
 clearly labeled generated episodes. Production collection configuration and
 source acquisition permissions remain independent.
@@ -66,7 +66,7 @@ tests skipped in the ordinary gate, four reference-web checks, and 19 frozen
 Python 3.12 curation checks. All six consumers passed `make verify` with updated
 frozen registry locks and independent receipt checks. Native consumers used
 their own `arkhiv`/`dedhed` profiles and explicitly disposable test databases.
-Hosted CI remains owner-waived while Kvant is down.
+Hosted CI remains owner-waived while the development host is down.
 
 This qualifies the video-library source issues. Playback fidelity, continuous
 two-viewer channel behavior, device testing, synchronized accounts, consumer chat

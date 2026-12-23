@@ -2,7 +2,7 @@
 
 The opt-in backup mode keeps format-1 complete snapshots independently restorable while reusing checksum-identical files from a read-only earlier snapshot. It never links to the mutable archive. Same-size changes with unchanged timestamps create new files. Receiving-host rsync uses checksums and `--link-dest`; no incomplete transfer becomes the latest verified receipt.
 
-The initial full `make verify` passed in this repository's isolated `arkhiv` profile, including real disposable PostgreSQL backup/restore, frozen frontend checks and real rsync transfers. The final gate also passed after adding rejection of writable basis files without modifying their permissions. Each repository passed 20 operations tests, Go tests including its disposable PostgreSQL recovery integration, frozen-lock frontend checks/builds and Compose/release-pin checks. Hosted CI remains owner-waived while Kvant is down. Actual rsync qualification measured zero transferred payload bytes and zero transferred files for an unchanged frozen snapshot. Changed-byte and interrupted-transfer tests retained the older snapshot and latest receipt. The database test restores a deduplicated snapshot into a fresh database/archive and verifies editorial metadata and variants. These fixtures prove the mechanics, rather than full collection reader coverage or naturally scheduled operation.
+The initial full `make verify` passed in this repository's isolated `arkhiv` profile, including real disposable PostgreSQL backup/restore, frozen frontend checks and real rsync transfers. The final gate also passed after adding rejection of writable basis files without modifying their permissions. Each repository passed 20 operations tests, Go tests including its disposable PostgreSQL recovery integration, frozen-lock frontend checks/builds and Compose/release-pin checks. Hosted CI remains owner-waived while the development host is down. Actual rsync qualification measured zero transferred payload bytes and zero transferred files for an unchanged frozen snapshot. Changed-byte and interrupted-transfer tests retained the older snapshot and latest receipt. The database test restores a deduplicated snapshot into a fresh database/archive and verifies editorial metadata and variants. These fixtures prove the mechanics, rather than full collection reader coverage or naturally scheduled operation.
 
 Configuration defaults to the existing full-copy behavior. Enabling deduplication requires explicit snapshot, staging and independent-store limits and free-space reserve. Capacity refusal holds all evidence, including incomplete attempts. Retention remains dry-run; no deletion activation is included.
 
@@ -10,7 +10,7 @@ Issue [Anarchist Archive #56](https://git.subcult.tv/subculture-collective/arkhi
 
 ## Full collection transport and cleanup follow-up
 
-A separate October 6 qualification copied each retained October 5 full snapshot into new Almaz staging and a new independent NUC `/srv` store. Complete manifest and catalog hashes passed before and after transport. The original snapshots were reverified without permission or content changes. A second unchanged snapshot transferred zero files and zero payload bytes on both hosts.
+A separate October 6 qualification copied each retained October 5 full snapshot into new production-server staging and a new independent backup host `/srv` store. Complete manifest and catalog hashes passed before and after transport. The original snapshots were reverified without permission or content changes. A second unchanged snapshot transferred zero files and zero payload bytes on both hosts.
 
 | Collection | Archive files in manifest | First independent allocation | Allocation after two snapshots | Added allocation for the unchanged second snapshot |
 |---|---:|---:|---:|---:|
@@ -25,13 +25,13 @@ The failed experiment exposed a cleanup defect. Compose teardown left its runnin
 
 The Anarchist full recovery experiment and Riot Grrrl continuation have not yet produced complete restore/reader receipts at this report revision. Neither collection's live configuration, image pointer, timers, backup destination or retention behavior has been changed.
 
-The cleanup follow-up passed `make verify` from each native worktree using its isolated `arkhiv` profile on Sputnik. Both passed 24 operations tests, Go checks, two frontend tests, frozen-lock builds, Compose validation and engine/SDK receipt checks. Hosted CI remains owner-waived.
+The cleanup follow-up passed `make verify` from each native worktree using its isolated `arkhiv` profile on the Linux workstation. Both passed 24 operations tests, Go checks, two frontend tests, frozen-lock builds, Compose validation and engine/SDK receipt checks. Hosted CI remains owner-waived.
 
 Compose teardown has a 30-second sub-budget inside the 60-second cleanup deadline. A timeout leaves the remaining 30 seconds for exact-label lookup and force removal. The fourth cleanup regression verifies that split, and both full gates passed again.
 
 ## Completed Riot Grrrl continuation
 
-The continuation completed on October 6. It restored the second Go CLI deduplicated snapshot into a fresh PostgreSQL 17 database and fresh archive. All 260 archive files passed manifest verification; catalog SHA-256 was `703163787993df23eca788c8bfa2c397ddb98f2c34605ced651bab933f5c89c4`, 887,403 bytes. Audit found 44 assets, 23 variants and 23 published documents. The retained first CLI backup and second deduplicated backup preserve the independent NUC ancestor and prior failed run.
+The continuation completed on October 6. It restored the second Go CLI deduplicated snapshot into a fresh PostgreSQL 17 database and fresh archive. All 260 archive files passed manifest verification; catalog SHA-256 was `703163787993df23eca788c8bfa2c397ddb98f2c34605ced651bab933f5c89c4`, 887,403 bytes. Audit found 44 assets, 23 variants and 23 published documents. The retained first CLI backup and second deduplicated backup preserve the independent backup-host ancestor and prior failed run.
 
 The actual restored reader checked all 23 published documents. All 23 download requests succeeded and all 23 PDFs painted in the browser probe. Source networking was blocked and the probe made zero source requests. This was desktop reader proof; the `narrow` result was false and no narrow-device result is claimed. The isolated operator image was `sha256:1fd09f9f1373bdfb5fcf8dcb4ecbb545f8f8b553d6540db512811bc581956720`, with retained frontend `riot-grrrl-web:d126446`.
 

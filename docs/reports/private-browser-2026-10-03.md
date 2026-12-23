@@ -27,7 +27,7 @@ Chromium lifecycle freeze/restore also rejoined within 0.29 seconds. Forced
 autoplay denial displayed Start playback; restoring permission and clicking it
 produced advancing frames and audio again.
 
-On the independently restored NUC pilot, a first-program local media request was
+On the independently restored backup-host pilot, a first-program local media request was
 delayed by 60 seconds across the 05:23:05 UTC boundary. The player abandoned that
 loading asset, selected Earth's Crust, and decoded it within 0.06 seconds of the
 server offset. Separate future and expired schedules displayed explicit gap and
@@ -45,7 +45,7 @@ This report does not turn a recovered source/network event into a zero-error
 claim or a source availability guarantee.
 
 The local Bill Nye sample passed source-blocked on-demand seeking and a two-session
-scheduled transition. Its independently restored NUC application rendered local
+scheduled transition. Its independently restored backup-host application rendered local
 metadata and played the recovered originals with Archive.org blocked. Blocking
 the source-streaming Democracy Now! video instead produced an explicit error
 and source link while preserving the restored catalog. See the

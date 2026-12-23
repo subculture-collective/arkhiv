@@ -1,7 +1,7 @@
 # Lineage popularity coverage and refresh bounds
 
 Decision for [issue 175](https://git.subcult.tv/subculture-collective/arkhiv/issues/175).
-Observed November 9, 2026, from Kvant. This is a bounded provider investigation,
+Observed November 9, 2026, from the development host. This is a bounded provider investigation,
 not popularity ingestion, scheduling, acquisition, or full-catalog qualification.
 
 ## Observed coverage

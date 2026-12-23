@@ -6,9 +6,9 @@ now display its 25 documents and 26 PDF representations. The active original
 services, collection operator and storage remain owned by their existing apps.
 This proof covers the retained 25-document pilot, not the newer full corpus.
 
-The NUC backup at `backups/arkhiv/pilot-qualified-20261002` contains 148 archive
+The backup-host backup at `backups/arkhiv/pilot-qualified-20261002` contains 148 archive
 files totaling 42,197,644 bytes and an 827,040-byte PostgreSQL dump. Every file
-and the dump matched its retained checksum on NUC, Kvant and Kuznya. A fresh
+and the dump matched its retained checksum on the backup host, the development host and the CI VM. A fresh
 `candidate` database restored the dump with 25 documents, 26 variants, 43
 assets, 17 companions, 447 page-text rows, 58 review events, 156 acquisition
 attempts, three schema versions and one source snapshot. An earlier incomplete
@@ -58,8 +58,8 @@ Its real OCR search returns a document-text result without a page-jump button,
 matching the coverage label. Retained legacy page-text counts are preserved
 separately; reindexing does not replace that historical authority.
 
-A common-platform backup was stored on NUC at
-`backups/arkhiv-platform/print-pilot-20261004`, read back from NUC and restored
+A common-platform backup was stored on the backup host at
+`backups/arkhiv-platform/print-pilot-20261004`, read back from the backup host and restored
 into `platform_recovery`. The 50,913,280-byte content archive and 1,378,401-byte
 platform dump matched their checksums. Every public-schema table count equals
 the source database, including 25 items, 26 representations, 26 indexes,

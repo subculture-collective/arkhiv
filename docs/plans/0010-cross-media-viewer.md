@@ -55,7 +55,7 @@ The SDK checks include station controls, measured playback states and encoded
 mixed-media filter/share identities. New package/core versions are 0.3.1/0.2.1.
 Publication and consumer pin adoption are recorded in the
 [qualification report](../reports/cross-media-viewer-2026-10-05.md).
-Hosted CI is temporarily owner-waived while Kvant is down.
+Hosted CI is temporarily owner-waived while the development host is down.
 
 Native browser evaluation and screenshots now work. Generated audio and print
 fixtures qualify the reference interactions, preferences and station rejoin.

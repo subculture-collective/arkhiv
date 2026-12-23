@@ -1,6 +1,6 @@
 # Shared video release and upgrade qualification
 
-Observed on Kvant and the isolated Kuznya test VM, 2026-10-03. This qualifies
+Observed on the development host and the isolated CI-VM test VM, 2026-10-03. This qualifies
 registry publication and hosted upgrade proposals. Remaining browser checks are
 listed separately; no production cutover is claimed.
 

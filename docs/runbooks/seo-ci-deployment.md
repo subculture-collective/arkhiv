@@ -1,7 +1,7 @@
 # Arkhiv product page deployment
 
 Verified main pushes and manual main dispatches build and deploy only the static
-`arkhiv-seo-web` container on Almaz, which serves the root of
+`arkhiv-seo-web` container on the production server, which serves the root of
 `https://arkhiv.subcult.tv/`. Its producer is `site/`: plain HTML, CSS, fonts and
 icons copied into `site/Dockerfile`. There is no build step and the page loads no
 catalog API. It replaced the reference catalog that `web/` used to render here;
@@ -19,7 +19,7 @@ owned curation gate before activation. PRs build the actual image and run
 card, all nine archive links, icons, fonts, preview image and a 404 for retired
 catalog paths. The image also checks its own `/healthz` endpoint.
 
-## Almaz registration and first adoption
+## Production-server registration and first adoption
 
 The original SEO container is standalone. Qualify adoption with its retained
 immutable image before allowing CI activation. `deploy/seo-compose.yml` records
@@ -36,9 +36,9 @@ container. Preserve the selected public assets and any existing proxy behavior.
 
 The host registration uses these operator-owned paths:
 
-- Profile: `/home/onnwee/.config/fleet-deploy/arkhiv-seo.json`.
-- Resolved baseline: `/home/onnwee/.config/fleet-deploy/arkhiv-seo-compose.json`.
-- Receipts and lock: `/home/onnwee/.local/state/fleet-deploy/arkhiv-seo/`.
+- Profile: `~/.config/fleet-deploy/arkhiv-seo.json`.
+- Resolved baseline: `~/.config/fleet-deploy/arkhiv-seo-compose.json`.
+- Receipts and lock: `~/.local/state/fleet-deploy/arkhiv-seo/`.
 - Compose project/service: `arkhiv-seo-ci` / `web`.
 - Container: `arkhiv-seo-web`.
 

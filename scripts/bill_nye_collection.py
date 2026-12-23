@@ -38,8 +38,9 @@ def main():
         total = sum(int(f['size']) for f in files)
         if total != EXPECTED_BYTES or total >= BUDGET or any(f.get('private') for f in files):
             raise RuntimeError('Reviewed source sizes or eligibility changed')
-        remote = 'import shutil,json; print(json.dumps({"free":shutil.disk_usage("/home/onnwee/Backups/vhness-private-pilot").free}))'
-        backup_free = json.loads(subprocess.check_output(['ssh', 'nuc', 'python3 -c ' + shlex.quote(remote)], text=True))['free']
+        backup_host, backup_dir = os.environ['BACKUP_HOST'], os.environ['BACKUP_DIR']
+        remote = 'import shutil,json; print(json.dumps({"free":shutil.disk_usage(' + repr(backup_dir) + ').free}))'
+        backup_free = json.loads(subprocess.check_output(['ssh', backup_host, 'python3 -c ' + shlex.quote(remote)], text=True))['free']
         local_free = shutil.disk_usage(ROOT / 'media').free
         if local_free < total + RESERVE or backup_free < 3 * total + RESERVE:
             raise RuntimeError('Insufficient primary or independent backup/restore capacity')
@@ -47,7 +48,7 @@ def main():
                 'files': [{'name': f['name'], 'bytes': int(f['size']), 'md5': f.get('md5'), 'sha1': f.get('sha1')} for f in files],
                 'bytes': total, 'budget_bytes': BUDGET, 'reserve_bytes': RESERVE,
                 'primary_free_at_start': local_free, 'backup_free_at_start': backup_free,
-                'destination': str(ROOT / 'media/bill-nye'), 'backup': 'nuc:/home/onnwee/Backups/vhness-private-pilot',
+                'destination': str(ROOT / 'media/bill-nye'), 'backup': backup_host + ':' + backup_dir,
                 'authorization': 'Owner requested all three deployable products and authorized pulling the entire Bill Nye episode collection if space permits. Use all 100 source-provided MP4s without duplicate AVI copies. Democracy Now! remains streaming-only.',
                 'selected_at': datetime.now(timezone.utc).isoformat()}
         write(folder / 'selection.json', plan)
@@ -62,7 +63,7 @@ def main():
             identity = json.loads(cli(['import-item', '--id', ITEM, '--collection', 'bill-nye', '--file', str(source), '--episode-file', name]))['episode_id']
             review = folder / f'{identity}.review.json'
             write(review, {'acquisition': True, 'published': True, 'playback': True, 'channel': True, 'public': False, 'file': name,
-                           'notes': 'Owner authorized complete-series private preservation after capacity review. Unchanged source MP4; 16 GiB budget and 1 GiB reserve, independent NUC backup. No AVI duplicate. Episode date unknown. Public rollout is separate.'})
+                           'notes': 'Owner authorized complete-series private preservation after capacity review. Unchanged source MP4; 16 GiB budget and 1 GiB reserve, independent backup-host backup. No AVI duplicate. Episode date unknown. Public rollout is separate.'})
             cli(['review', '--id', identity, '--file', str(review)])
             manifest = folder / f'{identity}.manifest.json'
             write(manifest, {'collection': 'bill-nye', 'id': identity, 'snapshot_sha256': plan['snapshot_sha256'], 'file': name, 'bytes': int(file['size']), 'sha256': '', 'notes': 'Owner-authorized complete-series manifest; supplied MD5/SHA1 verified and local SHA256 computed.'})

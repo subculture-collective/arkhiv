@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # The seo job deploys Almaz; never cancel a main run part-way through.
+  # The seo job deploys production; never cancel a main run part-way through.
   cancel-in-progress: false
 
 jobs:
@@ -92,7 +92,7 @@ jobs:
   seo:
     name: Build the product page and deploy Almaz
     needs: verify
-    # Homelab deploy keys accept only Kvant's address (Kvant and its Kuznya VM); the kvant label keeps this job off Buran.
+    # The deploy keys accept only the deploy runners' address, so this job needs their label.
     runs-on: [ubuntu-latest, kvant]
     timeout-minutes: 25
     env:

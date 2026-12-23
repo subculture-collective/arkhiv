@@ -1,7 +1,7 @@
 name: Deploy
 run-name: Deploy ${{ github.sha }}
 
-# Deploys the platform core (service archive-core, database arkhiv) on Almaz.
+# Deploys the platform core (service archive-core, database arkhiv) on the production server.
 # It serves arkhiv-api.subcult.tv and the /api/ paths of arkhiv.subcult.tv for
 # the anarchist-zines, bill-nye and democracy_now_vid collections.
 #
@@ -11,7 +11,7 @@ run-name: Deploy ${{ github.sha }}
 # core job deploys the pinned core through the arkhiv-core fleet-deploy receiver
 # profile. The job joins the tailnet as tag:github-ci (Tailscale OAuth client in
 # the TS_OAUTH_* organization secrets) and uses the production environment's
-# HOMELAB_CORE_DEPLOY_KEY, which Almaz accepts only from tailnet addresses and
+# HOMELAB_CORE_DEPLOY_KEY, which the server accepts only from tailnet addresses and
 # only for that profile. It stays off until the repository variable
 # CORE_DEPLOY_ENABLED is 'true' (docs/reference/headless-core.md).
 'on':
@@ -186,8 +186,8 @@ jobs:
           args: --accept-dns=false
       - name: Stop accepting subnet routes
         # The Tailscale action always passes --accept-routes, and tailscale up refuses a second
-        # --accept-routes flag, so it is turned off after the join. Accepting Almaz's 10.0.0.0/24
-        # captured hosted runners' DNS server (10.0.0.2), so container builds and runs lost DNS
+        # --accept-routes flag, so it is turned off after the join. Accepting the private subnet
+        # captured hosted runners' DNS server, so container builds and runs lost DNS
         # (2026-12-01 to 12-04). Deploys reach hosts by tailnet address. The action's retry loop
         # exits 0 even when every join fails, so this step also fails unless the node is running.
         shell: bash
@@ -227,7 +227,7 @@ jobs:
           # The receiver prints only sanitized refusals; show them as annotations.
           refused() { echo "::error title=Core $1 refused::$(tr '\n' ' ' < "$d/err")"; exit 1; }
           ssh "${ssh_args[@]}" status 2> "$d/err" || refused status
-          # The receiver accepts only Gitea's current main. Kvant copies GitHub
+          # The receiver accepts only Gitea's current main. A mirror job copies GitHub
           # to Gitea every minute, so wait while the revision has not arrived.
           for attempt in $(seq 1 20); do
             # shellcheck disable=SC2029

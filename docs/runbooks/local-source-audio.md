@@ -32,7 +32,7 @@ On the independent host, over its collection directory:
 ```sh
 python3 scripts/source_audio_receipt.py --collection dj-screw-discography-local \
   --root /path/to/independent/dj-screw-discography-local \
-  --output /private/operator/dj-screw-local-receipt-2026-11-21.json --host nuc
+  --output /private/operator/dj-screw-local-receipt-2026-11-21.json --host backup-host
 ```
 
 The script needs only Python 3, reads the copy without changing it, and prints
@@ -40,7 +40,7 @@ the receipt's SHA-256. Copy the receipt to the engine host and keep it with the
 operator's private records, outside Git. The receipt is JSON:
 
 ```json
-{"collection": "dj-screw-discography-local", "host": "nuc",
+{"collection": "dj-screw-discography-local", "host": "backup-host",
  "location": "/path/to/independent/dj-screw-discography-local",
  "verified_at": "2026-11-21T12:00:00Z",
  "files": [{"path": "<identifier>/<file name>", "bytes": 123, "sha256": "<64 hex>"}]}

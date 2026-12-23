@@ -43,5 +43,5 @@ Validation: isolated `t3-dev --profile vhness verify`, focused app/audio tests
 with the race detector, and golangci-lint 2.15.0 against the changed Go code.
 The original browser rehearsal passed full-recording, reviewed-set and station
 playback against the earlier candidate; it was not repeated for this patch.
-Private raw comparison and timing evidence remains on Almaz under the existing
+Private raw comparison and timing evidence remains on the production server under the existing
 `rehearsal-dedhed-20261114/compare` directory.

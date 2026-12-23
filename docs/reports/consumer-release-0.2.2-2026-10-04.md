@@ -47,7 +47,7 @@ image was
 `sha256:c557a16a3abefdbd8cdf151445deeac48c179b43d34f54438b00a55f6e58757b`
 at source `54292e3f0954d45277debc5f35b30fe5f310a39a`.
 
-Private checkpoints, runtime configuration and receipts remain on Kuznya under
+Private checkpoints, runtime configuration and receipts remain on the CI VM under
 `/home/ci/.local/state/arkhiv-private-qualification/{consumer}/upgrade-022/`.
 Credential-bearing runtime files have mode 0600 and remain outside Git.
 

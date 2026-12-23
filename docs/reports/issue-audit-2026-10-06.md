@@ -1,7 +1,7 @@
 # Issue audit and mixed-media chat qualification
 
 This follows the October 5 cross-media report. Work began from merged main
-`3cfaa6b` in `feat/issue-audit` on Sputnik. Qualification used the current dirty
+`3cfaa6b` in `feat/issue-audit` on the Linux workstation. Qualification used the current dirty
 source in isolated T3 `vhness` snapshots, with rootless Podman keep-id mapping.
 Runtime fixtures, credentials, source snapshots and generated outputs stayed
 outside Git.
@@ -97,7 +97,7 @@ these artifacts for a consumer. Native Dedhed #34, Anarchist #64 and Riot
 Grrrl #15 contain the separately qualified product-owned feedback interfaces;
 those consumers retain their independent backend pins.
 
-Hosted CI remains owner-waived during the Kvant outage. These checks do not prove
+Hosted CI remains owner-waived during the development-host outage. These checks do not prove
 physical mobile devices, full-concert human listening, complete collection
 coverage, sustained operational soak, live backend cutover or public account/chat
 activation. Those issues stay open until their own required evidence exists.

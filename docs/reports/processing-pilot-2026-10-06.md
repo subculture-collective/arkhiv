@@ -47,8 +47,8 @@ Runtime data, raw responses, credentials and generated outputs remain outside Gi
 
 ## Remaining evidence
 
-Independent NUC backup and fresh database/store restore completed: 13 exact
-files totaling 434,015,328 bytes were verified on NUC's independent `/srv`
+Independent backup-host backup and fresh database/store restore completed: 13 exact
+files totaling 434,015,328 bytes were verified on the backup host's independent `/srv`
 filesystem, frozen read-only, then copied back to a separate fresh local store.
 All original, derivative, raw metadata, probe, processing and acquisition receipt
 hashes matched. A fresh PostgreSQL 17 database restored the independently copied
@@ -69,7 +69,7 @@ close #34 or authorize serving the new derivative.
 Required `make verify` and `make verify-curation` passed for the explicit original
 approval path, including policy/refusal tests, real disposable PostgreSQL tests,
 45 SDK tests, 56 Python tests and 19 frozen-lock curation tests. Hosted CI is
-owner-waived during the Kvant outage. No live service, backup schedule, provider
+owner-waived during the development-host outage. No live service, backup schedule, provider
 or public access was activated.
 
 ## Reusable processing operator qualification
@@ -118,7 +118,7 @@ contained no external requests. The pilot exposes zero caption tracks because
 its complete source inventory has no reviewed caption source.
 
 The registration, recovery binding and schedule were backed up as a new small
-read-only addition beside the existing independent NUC copy. The combined
+read-only addition beside the existing independent backup-host copy. The combined
 independent store measured 434,367,918 bytes with more than 16 GiB free. The
 new catalog dump SHA-256 is
 `02c50e128a113f67cff53c50de946fc0c3f53b45ca62acf0c192c435920fb935`.
@@ -147,6 +147,6 @@ The final `make verify` and `make verify-curation` passed through the shared
 `vhness` profile with its disposable PostgreSQL database, Go race/vet/format
 checks, 45 SDK tests, 63 Python tests, frontend build and 19 frozen-lock curation
 tests. The profile tooling and owned Unix API socket were recovered after the
-T3 restart. Hosted CI remains owner-waived during the Kvant outage. Issue #34
+T3 restart. Hosted CI remains owner-waived during the development-host outage. Issue #34
 remains open for perceptual review, sustained qualification and real caption
 recovery evidence when a separately approved caption source exists.

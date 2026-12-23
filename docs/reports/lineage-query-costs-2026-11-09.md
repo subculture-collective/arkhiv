@@ -1,7 +1,7 @@
 # Lineage discovery query costs
 
 Decision for [issue 174](https://git.subcult.tv/subculture-collective/arkhiv/issues/174).
-Measured November 9, 2026, on disposable data on Kvant. Engine source is `main`
+Measured November 9, 2026, on disposable data on the development host. Engine source is `main`
 at `2a35471`. This records a decision; it changes no production query.
 
 ## Decision
@@ -100,7 +100,7 @@ LINEAGE_QUERY_COST=1 TEST_DATABASE_URL=<disposable> \
   go test ./internal/sourcecatalog -run TestDiscoveryQueryCosts -count=1 -v -timeout 10m
 ```
 
-The data is synthetic, in a container with tmpfs storage and warm caches on Kvant.
+The data is synthetic, in a container with tmpfs storage and warm caches on the development host.
 Absolute times are therefore lower bounds for Lineage's host; the production ratio
 above comes from the separate browser baseline. Production `EXPLAIN` was not run,
 and no preview or production database was touched. Real value distributions and

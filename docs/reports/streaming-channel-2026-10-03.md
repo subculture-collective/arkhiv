@@ -12,7 +12,7 @@ installation, TypeScript, ESLint, four frontend model tests, and production buil
 The frontend tests cover elapsed clock offset, duration clamps, asset identity,
 and permitted source/local URL boundaries.
 
-The loopback private pilot on Kvant stores two reviewed real episodes,
+The loopback private pilot on the development host stores two reviewed real episodes,
 `dn2026-1002_vid` and `dn2026-1001_vid`, with complete source responses and file
 inventories. Both are source-streaming only, with no acquisition or public release
 permission. The first bounded discovery run found 6,626 source items, queued

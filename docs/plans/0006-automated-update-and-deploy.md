@@ -2,9 +2,9 @@
 
 Status: approved design, 2026-11-04. Owner decisions: upgrade proposals merge
 automatically on green CI; public deployment runs from a one-click dispatch
-first and becomes automatic once a few cycles pass; the targets are the Almaz
+first and becomes automatic once a few cycles pass; the targets are the production server
 public project, the Anarchist project and the Dedhed pilot; the deploy job
-runs on Almaz's own runner; the agent account owns the credentials.
+runs on the production server's own runner; the agent account owns the credentials.
 
 Update, 2026-11-14: core rollouts no longer go through `deploy-public`. Each
 platform core belongs to one consumer, and that consumer's GitHub `deploy`
@@ -46,7 +46,7 @@ since 2026-10-20 (registry URL encoding, fixed in PR #148). Consumers pin core
 5. **Deploy.** Each consumer's GitHub `deploy` workflow deploys the core it
    pins through the fleet-deploy receiver (see the update above). For the
    frontend and API services, `deploy-public` in this repository is a
-   `workflow_dispatch` on the `almaz` runner. It connects to Almaz as `onnwee`
+   `workflow_dispatch` on the `almaz` runner. It connects to the production server as `onnwee`
    through an SSH key whose `authorized_keys` entry forces a single command, and
    runs `scripts/public_deploy.py` from the deployment's private `ops`
    directory. The script backs up when an API changes, pulls the exact images,
@@ -58,7 +58,7 @@ since 2026-10-20 (registry URL encoding, fixed in PR #148). Consumers pin core
 
 ## Targets
 
-| Target | Project on Almaz | Services deployed |
+| Target | Project on the production server | Services deployed |
 | --- | --- | --- |
 | platform | `arkhiv-platform-public-20261004` | `reference`, `bill-nye-reference`, `democracy-now-reference`, `riot-public-api`, `riot-public-web` (the three cores were removed on 2026-11-14) |
 | anarchist | `arkhiv-pilot` | `public-api`, `public-web` |
@@ -84,13 +84,13 @@ Existing: `ARCHIVE_PACKAGE_TOKEN` (publish), `ARCHIVE_PACKAGE_READ_TOKEN`,
 `ARCHIVE_UPGRADE_TOKEN` (consumer PRs) on this repository; `REGISTRY_PAT` and
 `RELEASE_TOKEN` (write:package, write:repository) on the organization. New:
 `ALMAZ_DEPLOY_KEY`, a dedicated SSH private key stored on this repository,
-whose public half is restricted on Almaz to the deploy entry command.
+whose public half is restricted on the production server to the deploy entry command.
 
 ## Rollout order
 
 1. PR #148 (registry URL) merges.
 2. Release and proposal automation in this repository.
 3. Auto-merge on proposals; image builds in each consumer.
-4. Deploy job plus the Almaz entry command and `public_deploy.py`.
+4. Deploy job plus the production-server entry command and `public_deploy.py`.
 5. First real cycle: viewer 0.4.5 and core 0.4.4 reach every consumer and the
    public hosts through the chain, with receipts and public checks recorded.

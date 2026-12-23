@@ -1,13 +1,13 @@
 {
-  "state": "/home/onnwee/.local/state/arkhiv-deploy",
+  "state": "/home/user/.local/state/arkhiv-deploy",
   "registry": "git.subcult.tv/subculture-collective",
   "targets": {
     "platform": {
       "project": "arkhiv-platform-public-20261004",
-      "docker": ["sudo", "-n", "docker", "--config", "/home/onnwee/.docker"],
-      "maintenance_lock": "/home/onnwee/.local/state/arkhiv-platform-public-20261004/operations/maintenance.lock",
-      "before_backend_change": ["python3", "/mnt/spektr/server/data/arkhiv-platform-20261004/ops/public_runtime.py", "backup", "--config", "/mnt/spektr/server/data/arkhiv-platform-20261004/ops/config.json"],
-      "after": ["python3", "/mnt/spektr/server/data/arkhiv-platform-20261004/ops/public_runtime.py", "monitor", "--config", "/mnt/spektr/server/data/arkhiv-platform-20261004/ops/config.json"],
+      "docker": ["sudo", "-n", "docker", "--config", "/home/user/.docker"],
+      "maintenance_lock": "/home/user/.local/state/arkhiv-platform-public-20261004/operations/maintenance.lock",
+      "before_backend_change": ["python3", "/srv/data/arkhiv-platform-20261004/ops/public_runtime.py", "backup", "--config", "/srv/data/arkhiv-platform-20261004/ops/config.json"],
+      "after": ["python3", "/srv/data/arkhiv-platform-20261004/ops/public_runtime.py", "monitor", "--config", "/srv/data/arkhiv-platform-20261004/ops/config.json"],
       "services": {
         "reference": {"kind": "frontend", "image": "archive-reference", "origin": "https://arkhiv.subcult.tv", "check": {"path": "/", "expect": "<html"}},
         "democracy-now-reference": {"kind": "frontend", "image": "democracy-now-tv-frontend", "upstream": "democracy-core:8080", "origin": "https://democracy-now.subcult.tv", "check": {"path": "/", "expect": "<html"}},
